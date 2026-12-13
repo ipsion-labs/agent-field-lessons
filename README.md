@@ -90,4 +90,4 @@ These checks are one part of Ipsion, a ready-to-use system of AI agents.
 Give Ipsion a goal and context. Its agents work out the steps, research, write, email and follow up, asking you for the calls that matter.
 [Try it on ipsion.ai](https://ipsion.ai/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons).
 
-Learn more: [Help center](https://ipsion.ai/help/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons) · [Weekly live build sessions](https://ipsion.ai/weekly/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons) · [Blog](https://ipsion.ai/blog/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons)
+Learn more: [All Ipsion Labs tools](https://ipsion.ai/labs/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons) · [Help center](https://ipsion.ai/help/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons) · [Weekly live build sessions](https://ipsion.ai/weekly/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons) · [Blog](https://ipsion.ai/blog/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons)
