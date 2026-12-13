@@ -43,6 +43,10 @@ cp .cursor/rules/agent-field-lessons.mdc $P/.cursor/rules/
 
 For any other agent, paste `AGENTS.md` into its instructions.
 
+> [!TIP]
+> These checks come from Ipsion's own agent team, which runs them on real work every day.
+> [See it run on ipsion.ai](https://ipsion.ai/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons).
+
 ## The twelve checks
 
 Each check came from something that went wrong in production. The pages in `lessons/` describe the incident with identifying details removed, the check that caught the problem, and phrases to watch for in your agent’s reports.
@@ -80,6 +84,10 @@ Send one page about a real incident. Include what the agent said, what was true,
 
 Apache-2.0. Copyright 2026 Ipsion Labs.
 
-## Ipsion
+## Use the whole system
 
-This repo shares the checks as text. [Ipsion](https://ipsion.ai/join/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons) is a paid agent team that learns from its own runs on your work each night.
+These checks are one part of Ipsion, a ready-to-use system of AI agents.
+Give Ipsion a goal and context. Its agents work out the steps, research, write, email and follow up, asking you for the calls that matter.
+[Try it on ipsion.ai](https://ipsion.ai/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons).
+
+Learn more: [Help center](https://ipsion.ai/help/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons) · [Weekly live build sessions](https://ipsion.ai/weekly/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons) · [Blog](https://ipsion.ai/blog/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons)
