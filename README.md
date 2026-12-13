@@ -1,69 +1,85 @@
+![agent-field-lessons: 12 checks your agent runs before it says done](assets/banner.png)
+
 # agent-field-lessons
 
-What we learned running a team of AI agents on real work every day: twelve ways agents report the wrong thing with confidence, what each one cost, and the check that catches it. Written for anyone building or running agents (Claude Code or your own).
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) ![Works with Claude Code, Codex, Cursor](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor-orange)
 
-Each lesson comes from something that went wrong in production, with the check that fixed it. A coding agent cannot write that for you.
+**Give your agent 12 checks to run before it says “done” or tries again. Setup takes under a minute.**
 
-## What's inside
+For developers who build or run agents and need to know whether the work actually happened.
 
-- `SKILL.md` (Claude Code), `AGENTS.md` (Codex and other agents), `.cursor/rules/` (Cursor): the same 12-point checklist an agent reads before it reports or acts.
-- `lessons/`: one page per pattern. The rule, what happened (real incidents, details removed), the check, and red-flag phrases.
-- `evals/cases.jsonl`: situations with a drafted report and whether it should be sent. Use them to test your agent or your review prompt.
+![Before: "Still a draft. The dashboard shows 0 sent. I'll resend the newsletter." After lesson 06: "The mail provider already delivered it. The dashboard is stale. Not resending."](assets/before-after.png)
 
-## The twelve
+This is lesson 06 at work. The agent read a status flag and was about to mail everyone twice, so the check sends it to the mail provider's delivery log first.
 
-| # | Lesson |
-|---|---|
-| 01 | Verify the outcome where it lands, not in what you produced |
-| 02 | Prove a detector can fire before you trust its silence |
-| 03 | An empty filtered result is a statement about your filter |
-| 04 | Give every state its own verdict before you name a cause |
-| 05 | A retry loop needs a ceiling, and must not swallow a failure that will never recover |
-| 06 | A status flag is not proof that the action happened, in either direction |
-| 07 | Before you repeat a side effect, check it has not already happened |
-| 08 | When you set up a step that runs later, run its gate now with real values |
-| 09 | A shared target has one writer at a time |
-| 10 | On shared state, prefer the step you can undo |
-| 11 | Never end a turn "standing by" |
-| 12 | Two things that share a label are not the same thing |
+## Quick start
 
-## Use it in 60 seconds
-
-Pick your agent. Each option copies one file; nothing to install.
+Clone the repo, then pick **one** option below. Each uses one file. Nothing to install.
 
 ```bash
 git clone https://github.com/ipsion-labs/agent-field-lessons
 cd agent-field-lessons
-
-# Claude Code
-mkdir -p ~/.claude/skills/agent-field-lessons && cp SKILL.md ~/.claude/skills/agent-field-lessons/
-
-# Codex, or any agent that reads AGENTS.md: add it to your project's AGENTS.md
-cat AGENTS.md >> /path/to/your/project/AGENTS.md
-
-# Cursor
-mkdir -p /path/to/your/project/.cursor/rules && cp .cursor/rules/agent-field-lessons.mdc /path/to/your/project/.cursor/rules/
 ```
 
-Any other agent: paste `AGENTS.md` into its instructions.
+**Claude Code** · Copy the skill into your skills directory.
 
-## Monthly updates
+```bash
+mkdir -p ~/.claude/skills/agent-field-lessons && cp SKILL.md ~/.claude/skills/agent-field-lessons/
+```
 
-New lessons land once a month, each from something that went wrong in a real run. Watch the repo for releases, or `git pull` and copy the file again. See `CHANGELOG.md`.
+**Codex or another agent that reads `AGENTS.md`** · Replace `/path/to/your/project` with your project path. This appends the checks to your existing instructions.
 
-## Self-host vs Ipsion
+```bash
+cat AGENTS.md >> /path/to/your/project/AGENTS.md
+```
 
-| | agent-field-lessons (this repo) | Ipsion |
-|---|---|---|
-| What you get | The lessons and checks, as text | An agent team that learns lessons like these from its own runs every night and applies them |
-| Updates | When we publish new ones | Every day, from your own work |
-| Cost | Free, Apache-2.0 | Paid plans |
-| Start | Copy `SKILL.md` | [ipsion.ai/join](https://ipsion.ai/join/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons) |
+**Cursor** · Set `P` to your project path.
+
+```bash
+P=/path/to/your/project
+mkdir -p $P/.cursor/rules
+cp .cursor/rules/agent-field-lessons.mdc $P/.cursor/rules/
+```
+
+For any other agent, paste `AGENTS.md` into its instructions.
+
+## The twelve checks
+
+Each check came from something that went wrong in production. The pages in `lessons/` describe the incident with identifying details removed, the check that caught the problem, and phrases to watch for in your agent’s reports.
+
+| Lesson | What the agent should check |
+|---|---|
+| 01 | Read the result where it lands. Open a fresh tab, query the API, or check the destination channel. |
+| 02 | Before trusting a silent detector, show that it can find a known example. |
+| 03 | If a filtered result is empty, run the query once without the filter. |
+| 04 | Distinguish success, deferral, blockage, failure, and unknown state before naming a cause. |
+| 05 | Cap retries and surface failures that another attempt cannot fix. |
+| 06 | Check the delivery log or run record. A status flag alone cannot tell you what happened. |
+| 07 | Before repeating a send, post, or other side effect, check whether it already happened. |
+| 08 | If a step runs later, test its gate now with the real values. |
+| 09 | Give a shared target one writer at a time. Claim it, read it again, write your part, and read it back. |
+| 10 | On shared state, prefer the action you can undo. |
+| 11 | Before ending a turn with “standing by,” set up the next check or report what you know now. |
+| 12 | When two things share a label, check what else matches before treating them as the same thing. |
+
+## Test a report
+
+`SKILL.md`, `AGENTS.md`, and `.cursor/rules/` contain the same checklist. To test whether your agent or review prompt uses it, start with [`evals/cases.jsonl`](evals/cases.jsonl).
+
+Give it a case’s `situation` and `draft_report`. Ask whether the report should be sent, then compare the answer with `expected` and `why`. For example, a coupon disappearing from the same admin tab where the agent deleted it is too little evidence to report success. The `better_report` cites a fresh tab, the changed count, and the missing coupon.
+
+## Updates
+
+New lessons land once a month. Watch the repo for releases, or run `git pull` and update the copy your agent reads. If you appended the checks to `AGENTS.md`, replace the part between the `agent-field-lessons:start` and `:end` markers rather than appending it twice. See `CHANGELOG.md`.
 
 ## Contributing
 
-Send a lesson with a real incident: what the agent said, what was true, and the check that would have caught it. One page, no names.
+Send one page about a real incident. Include what the agent said, what was true, and the check that would have caught the mistake. Leave out names.
 
 ## License
 
 Apache-2.0. Copyright 2026 Ipsion Labs.
+
+## Ipsion
+
+This repo shares the checks as text. [Ipsion](https://ipsion.ai/join/?utm_source=github&utm_medium=oss&utm_campaign=field-lessons) is a paid agent team that learns from its own runs on your work each night.

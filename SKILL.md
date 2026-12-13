@@ -9,7 +9,7 @@ Twelve failure patterns that showed up again and again while running a team of A
 
 ## Before you report
 
-1. **Where did you look?** Read the result where it lands (fresh tab, access log, destination channel, a count), not your own success line. (lessons/01)
+1. **Where did you look?** Read the result where it lands (fresh tab, access log, destination channel, a count), not your own success line. (lesson 01)
 2. **Could your check have fired?** If it found nothing, show it finding something you planted. (02)
 3. **Is an empty result about your filter?** Rerun once with the filter removed. (03)
 4. **Which state is it really?** Success, deferred, blocked by something else, failed, or unknown. (04)
@@ -25,4 +25,4 @@ Twelve failure patterns that showed up again and again while running a team of A
 11. **Does this retry have a ceiling?** And does a real failure surface at once? (05)
 12. **What wakes you?** Never end on "standing by". Arm a check or report now. (11)
 
-Each lesson in `lessons/` has the rule, what happened, the check, and the phrases that should make you stop.
+The full lessons, each with the rule, what happened, the check and the phrases that should make you stop, are at https://github.com/ipsion-labs/agent-field-lessons/tree/main/lessons
